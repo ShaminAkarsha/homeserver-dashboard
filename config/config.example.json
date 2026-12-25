@@ -1,0 +1,30 @@
+{
+  "title": "homeserver",
+
+  "services": [
+    { "id": "immich",      "name": "Immich",       "description": "Photo and video backup",         "port": 2283, "path": "/", "icon": "camera",       "color": "#4250af" },
+    { "id": "jellyfin",    "name": "Jellyfin",     "description": "Movies on Mac, phone and TV",    "port": 8096, "path": "/", "icon": "clapperboard", "color": "#7a4bc9" },
+    { "id": "filebrowser", "name": "FileBrowser",  "description": "Shared files, 10 GB, auto-clean","port": 8080, "path": "/", "icon": "folder",       "color": "#c07a1b" },
+    { "id": "wifi-motion", "name": "Wi-Fi Motion", "description": "Movement sensor and alarm",      "port": 8090, "path": "/", "icon": "radar",        "color": "#2f6f4f" }
+  ],
+
+  "links": [
+    { "label": "Router admin",    "href": "http://192.168.1.1",                          "icon": "router" },
+    { "label": "Tailscale admin", "href": "https://login.tailscale.com/admin/machines", "icon": "shield" },
+    { "label": "SSH",             "copy": "ssh akarsha@100.79.140.104",                  "icon": "terminal" }
+  ],
+
+  "disks": [],
+  "disk_labels": { "/": "System SSD" },
+
+  "network_interface": "auto",
+
+  "speedtest": {
+    "interval_hours": 0,
+    "download_seconds": 8,
+    "upload_seconds": 6,
+    "streams": 4,
+    "min_gap_seconds": 60,
+    "keep_results": 200
+  }
+}

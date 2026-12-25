@@ -1,0 +1,10 @@
+node_modules/
+frontend/dist/
+backend/static/
+__pycache__/
+*.pyc
+.venv/
+data/*
+config/config.json
+.DS_Store
+!data/.gitkeep

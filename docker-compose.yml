@@ -1,0 +1,23 @@
+services:
+  dashboard:
+    build: .
+    image: homeserver-dashboard:latest
+    container_name: homeserver-dashboard
+    restart: unless-stopped
+    # Host networking: the API sees the host's network counters, reaches services on
+    # 127.0.0.1, and serves the page on the host's port 80 directly.
+    network_mode: host
+    environment:
+      PORT: "80"            # change if something else already uses port 80
+      TZ: Asia/Colombo
+    volumes:
+      # Host root, read-only: disk usage, disk labels, OS name. rslave makes disks
+      # mounted after start (e.g. a USB drive) visible too.
+      - /:/hostfs:ro,rslave
+      - ./config:/config:ro
+      - ./data:/data        # speed-test history
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
