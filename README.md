@@ -8,7 +8,7 @@ Built with **FastAPI + psutil** (API) and **React + Vite + Tailwind CSS + shadcn
 
 | Section | What it shows | Refresh |
 |---|---|---|
-| Services | Immich, Jellyfin, FileBrowser, Wi-Fi Motion: link, up/down, response time. Keys 1–4 open them. | 15 s |
+| Services | Immich, Jellyfin, FileBrowser, Wi-Fi Motion, Fish Feeder: link, up/down, response time. Number keys open them. | 15 s |
 | Server overview | CPU %, memory in use, GPU %, storage %, uptime, battery (or CPU temperature when there is no battery) | 2 s |
 | Processor | 6-minute chart, per-thread load, load average, clock, package temperature | 2 s |
 | Memory | 6-minute chart, in use / cache / available, swap | 2 s |
@@ -56,7 +56,7 @@ Speed-test history lives in `data/` and survives updates.
 | Key | Meaning |
 |---|---|
 | `title` | Heading of the page |
-| `services[]` | `id`, `name`, `description`, `port`, `path`, `icon` (`camera`, `clapperboard`, `folder`, `radar`, `globe`, `server`), `color` |
+| `services[]` | `id`, `name`, `description`, `port`, `path`, `icon` (`camera`, `clapperboard`, `folder`, `radar`, `fish`, `globe`, `server`), `color` |
 | `links[]` | Shortcut buttons: `label` + `href`, or `label` + `copy` (copies text, e.g. the SSH command) |
 | `disks` | Empty = detect physical disks automatically and name them by filesystem label (`akadisk`, `piclib`). Or list them: `[{"path": "/mnt/data", "label": "akadisk"}]` |
 | `disk_labels` | Rename auto-detected disks by mount point: `{"/": "System SSD"}` |

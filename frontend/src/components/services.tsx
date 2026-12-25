@@ -1,10 +1,10 @@
 import { useEffect } from "react"
-import { ArrowUpRight, Camera, Clapperboard, Folder, Globe, Radar, Server, type LucideIcon } from "lucide-react"
+import { ArrowUpRight, Camera, Clapperboard, Fish, Folder, Globe, Radar, Server, type LucideIcon } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { Service, Services as ServicesData } from "@/lib/api"
 import { cn } from "@/lib/utils"
 
-export const ICONS: Record<string, LucideIcon> = { camera: Camera, clapperboard: Clapperboard, folder: Folder, radar: Radar, globe: Globe, server: Server }
+export const ICONS: Record<string, LucideIcon> = { camera: Camera, clapperboard: Clapperboard, folder: Folder, radar: Radar, fish: Fish, globe: Globe, server: Server }
 
 export const serviceUrl = (s: Service) => `${window.location.protocol}//${window.location.hostname}:${s.port}${s.path ?? "/"}`
 
@@ -20,7 +20,7 @@ export function ServicesGrid({ services, status }: { services: Service[]; status
   }, [services])
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-3">
       {services.map((s, i) => {
         const r = status?.results[s.id]
         const Icon = ICONS[s.icon ?? ""] ?? Server
@@ -36,7 +36,7 @@ export function ServicesGrid({ services, status }: { services: Service[]; status
                 <span className="truncate font-semibold">{s.name}</span>
                 <ArrowUpRight className="text-muted-foreground size-4 opacity-0 transition-opacity group-hover:opacity-100" />
               </div>
-              <p className="text-muted-foreground truncate text-sm">{s.description}</p>
+              <p className="text-muted-foreground line-clamp-2 text-sm leading-snug">{s.description}</p>
               <div className="mt-2.5 flex items-center gap-2 text-xs">
                 <Tooltip>
                   <TooltipTrigger asChild>

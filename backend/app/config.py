@@ -30,6 +30,8 @@ DEFAULTS: dict[str, Any] = {
          "port": 8080, "path": "/", "icon": "folder", "color": "#c07a1b"},
         {"id": "wifi-motion", "name": "Wi-Fi Motion", "description": "Movement sensor and alarm",
          "port": 8090, "path": "/", "icon": "radar", "color": "#2f6f4f"},
+        {"id": "fish-feeder", "name": "Fish Feeder", "description": "Aquarium feeder, schedule and log",
+         "port": 8085, "path": "/", "icon": "fish", "color": "#0e7f86"},
     ],
     "links": [
         {"label": "Router admin", "href": "http://192.168.1.1", "icon": "router"},

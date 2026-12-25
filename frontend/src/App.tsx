@@ -44,7 +44,7 @@ export default function App() {
 
         <Section title="Services" aside={<span className="text-muted-foreground hidden text-xs sm:block">press 1–{services.length || 4} to open</span>}>
           {services.length ? <ServicesGrid services={services} status={svc.data} /> : (
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-[104px] rounded-xl" />)}</div>
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-3">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-[104px] rounded-xl" />)}</div>
           )}
         </Section>
 
